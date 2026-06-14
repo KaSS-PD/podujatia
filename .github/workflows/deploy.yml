@@ -1,0 +1,19 @@
+name: Deploy to FTP
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: FTP Deploy
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: kasspd.sk
+          username: pekar.kasspd.sk
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: /kasspd.sk/web/wp-content/plugins/kass-podujatia/
