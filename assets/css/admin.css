@@ -1,0 +1,22 @@
+/* KSS Ticketing — Admin styles */
+.kss-wrap { max-width: 1400px; }
+.kss-card { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 16px 20px; margin-bottom: 16px; }
+.kss-card h2, .kss-card h3 { margin-top: 0; font-size: 16px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+.kss-table th, .kss-table td { vertical-align: middle; }
+.kss-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: bold; text-transform: uppercase; }
+.kss-badge--draft    { background: #f5f5f5; color: #555; }
+.kss-badge--active   { background: #e8f5e9; color: #1b5e20; }
+.kss-badge--cancelled{ background: #ffebee; color: #b71c1c; }
+.kss-delete-link { color: #b71c1c !important; }
+.kss-form-grid { display: flex; gap: 20px; }
+.kss-form-col--wide   { flex: 2; }
+.kss-form-col--narrow { flex: 1; min-width: 260px; }
+.kss-venue-card { margin-bottom: 20px; }
+.kss-venue-header { display: flex; align-items: center; justify-content: space-between; }
+.kss-venue-header h3 { margin: 0; }
+.kss-venue-actions { display: flex; gap: 8px; }
+.kss-separator { color: #ccc; margin: 0 4px; }
+.kss-reports-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (max-width: 900px) { .kss-reports-grid { grid-template-columns: 1fr; } }
+.kss-report-card h2 { font-size: 15px; }
+.kss-report-card label { display: block; margin-bottom: 6px; }

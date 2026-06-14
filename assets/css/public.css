@@ -1,0 +1,70 @@
+/* KSS Ticketing — Public frontend styles */
+* { box-sizing: border-box; }
+.kss-events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin: 20px 0; }
+.kss-event-card { border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.07); transition: box-shadow .2s; }
+.kss-event-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+.kss-event-cover { width: 100%; height: 180px; object-fit: cover; display: block; }
+.kss-event-card-body { padding: 14px 16px; }
+.kss-event-title { margin: 0 0 6px; font-size: 17px; }
+.kss-event-title a { text-decoration: none; color: inherit; }
+.kss-event-meta  { color: #555; font-size: 13px; margin: 0 0 4px; }
+.kss-event-venue { color: #777; font-size: 12px; margin: 0 0 10px; }
+.kss-avail-ok  { color: #2e7d32; font-weight: bold; }
+.kss-avail-out { color: #b71c1c; font-weight: bold; }
+.kss-btn { display: inline-block; padding: 9px 18px; border-radius: 4px; border: 1px solid #ccc; background: #f5f5f5; cursor: pointer; text-decoration: none; color: inherit; font-size: 14px; transition: background .15s; }
+.kss-btn:hover { background: #e0e0e0; }
+.kss-btn-primary { background: #1a237e; color: #fff !important; border-color: #1a237e; }
+.kss-btn-primary:hover { background: #283593; }
+.kss-btn-large { font-size: 16px; padding: 12px 28px; }
+/* Event detail */
+.kss-event-detail { max-width: 780px; margin: 0 auto; }
+.kss-event-detail-cover { width: 100%; max-height: 340px; object-fit: cover; border-radius: 6px; margin-bottom: 16px; }
+.kss-event-detail-title { font-size: 26px; margin: 0 0 8px; }
+.kss-event-detail-meta { color: #555; margin: 0 0 20px; }
+.kss-stage-bar { background: #546e7a; color: #fff; text-align: center; padding: 6px; font-size: 11px; letter-spacing: 2px; border-radius: 3px 3px 0 0; }
+.kss-pub-map-wrap { overflow-x: auto; }
+.kss-pub-map-legend { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; font-size: 12px; }
+.kss-pub-map-legend span { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 2px; }
+/* Cart */
+.kss-pub-cart { margin-top: 20px; padding: 16px; background: #f9f9f9; border-radius: 6px; border: 1px solid #e0e0e0; }
+.kss-cart-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 12px; }
+.kss-cart-table th, .kss-cart-table td { padding: 7px 8px; border-bottom: 1px solid #e0e0e0; }
+.kss-cart-total { text-align: right; font-size: 15px; font-weight: bold; }
+.kss-btn-rm { background: none; border: none; cursor: pointer; color: #b71c1c; font-size: 16px; }
+/* Checkout */
+.kss-checkout-wrap { max-width: 600px; margin: 0 auto; }
+.kss-checkout-summary { background: #f5f5f5; border-radius: 6px; padding: 16px; margin-bottom: 20px; }
+.kss-checkout-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+.kss-checkout-table td { padding: 6px 8px; border-bottom: 1px solid #ddd; }
+.kss-total-row td { font-size: 16px; background: #eeeeee; }
+.kss-checkout-timer { color: #b71c1c; font-size: 14px; margin-bottom: 16px; }
+.kss-form-row { margin-bottom: 14px; }
+.kss-form-row label { display: block; font-weight: 600; margin-bottom: 4px; }
+.kss-input { width: 100%; padding: 9px 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 15px; }
+.kss-input:focus { border-color: #1a237e; outline: none; }
+.kss-checkout-actions { display: flex; gap: 12px; margin-top: 20px; }
+/* Success */
+.kss-success-wrap { max-width: 500px; margin: 40px auto; text-align: center; }
+.kss-success-icon { font-size: 64px; color: #2e7d32; }
+/* Entry / vstup */
+.kss-vstup-wrap { max-width: 520px; margin: 0 auto; font-family: -apple-system, sans-serif; }
+.kss-vstup-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.kss-vstup-header h2 { margin: 0; }
+.kss-vstup-camera-wrap { margin-bottom: 12px; }
+.kss-scan-indicator { margin-top: 6px; font-size: 13px; color: #555; text-align: center; }
+.kss-vstup-or { text-align: center; margin: 12px 0; position: relative; }
+.kss-vstup-or::before, .kss-vstup-or::after { content: ''; display: inline-block; width: 40%; height: 1px; background: #ddd; vertical-align: middle; margin: 0 6px; }
+.kss-vstup-manual { display: flex; gap: 8px; }
+.kss-input-manual { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 15px; }
+.kss-vstup-result { margin-top: 16px; }
+.kss-result-box { border-radius: 8px; padding: 24px; text-align: center; margin-bottom: 12px; }
+.kss-result-valid       { background: #e8f5e9; }
+.kss-result-already_used{ background: #ffebee; }
+.kss-result-invalid     { background: #fafafa; border: 2px solid #ccc; }
+.kss-result-icon { font-size: 56px; line-height: 1; }
+.kss-result-valid .kss-result-icon       { color: #2e7d32; }
+.kss-result-already_used .kss-result-icon{ color: #b71c1c; }
+.kss-result-info { margin-top: 10px; font-size: 16px; }
+.kss-public-prices { width: 100%; border-collapse: collapse; font-size: 15px; }
+.kss-public-prices th, .kss-public-prices td { padding: 8px 10px; border-bottom: 1px solid #e0e0e0; }
+.kss-pub-discount { margin-bottom: 12px; }

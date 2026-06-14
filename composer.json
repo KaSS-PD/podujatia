@@ -1,0 +1,19 @@
+{
+    "name": "kss-prievidza/kss-ticketing",
+    "description": "KSS Ticketing WordPress plugin",
+    "type": "wordpress-plugin",
+    "require": {
+        "tecnickcom/tcpdf": "^6.5"
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "[ -d vendor/tecnickcom/tcpdf ] && cp -r vendor/tecnickcom/tcpdf libs/tcpdf || true"
+        ],
+        "post-update-cmd": [
+            "[ -d vendor/tecnickcom/tcpdf ] && cp -r vendor/tecnickcom/tcpdf libs/tcpdf || true"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

@@ -1,0 +1,410 @@
+# KSS Ticketing — Slovak translation
+# Copyright (C) 2024 KSS Prievidza
+# This file is distributed under the same license as the KSS Ticketing plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: KSS Ticketing 1.0.0\n"
+"Report-Msgid-Bugs-To: https://kss-prievidza.sk\n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: KSS Prievidza\n"
+"Language-Team: Slovak\n"
+"Language: sk_SK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Domain: kss-ticketing\n"
+
+msgid "KSS Ticketing"
+msgstr "KSS Ticketing"
+
+msgid "Podujatia"
+msgstr "Podujatia"
+
+msgid "Priestory"
+msgstr "Priestory"
+
+msgid "Mapa miest"
+msgstr "Mapa miest"
+
+msgid "Blokovania"
+msgstr "Blokovania"
+
+msgid "Zľavy"
+msgstr "Zľavy"
+
+msgid "Uzávierky"
+msgstr "Uzávierky"
+
+msgid "Pokladňa"
+msgstr "Pokladňa"
+
+msgid "KSS Cashier"
+msgstr "KSS Pokladník"
+
+msgid "KSS Staff"
+msgstr "KSS Personál"
+
+msgid "Nové podujatie"
+msgstr "Nové podujatie"
+
+msgid "Upraviť podujatie"
+msgstr "Upraviť podujatie"
+
+msgid "Základné údaje"
+msgstr "Základné údaje"
+
+msgid "Titul"
+msgstr "Titul"
+
+msgid "Miesto"
+msgstr "Miesto"
+
+msgid "– Vybrať priestor –"
+msgstr "– Vybrať priestor –"
+
+msgid "– Vybrať sálu –"
+msgstr "– Vybrať sálu –"
+
+msgid "Začiatok"
+msgstr "Začiatok"
+
+msgid "Koniec"
+msgstr "Koniec"
+
+msgid "Popis"
+msgstr "Popis"
+
+msgid "Titulný obrázok"
+msgstr "Titulný obrázok"
+
+msgid "Vybrať obrázok"
+msgstr "Vybrať obrázok"
+
+msgid "Stav"
+msgstr "Stav"
+
+msgid "Cenové úrovne"
+msgstr "Cenové úrovne"
+
+msgid "Úroveň"
+msgstr "Úroveň"
+
+msgid "Názov"
+msgstr "Názov"
+
+msgid "Cena (€)"
+msgstr "Cena (€)"
+
+msgid "+ Pridať cenu"
+msgstr "+ Pridať cenu"
+
+msgid "Predaj"
+msgstr "Predaj"
+
+msgid "Online predaj"
+msgstr "Online predaj"
+
+msgid "Zobraziť online"
+msgstr "Zobraziť online"
+
+msgid "Bez číslovaných miest"
+msgstr "Bez číslovaných miest"
+
+msgid "Kapacita"
+msgstr "Kapacita"
+
+msgid "Max. pokladňa"
+msgstr "Max. pokladňa"
+
+msgid "Max. online"
+msgstr "Max. online"
+
+msgid "Online od"
+msgstr "Online od"
+
+msgid "Blokovať pred (hod.)"
+msgstr "Blokovať pred (hod.)"
+
+msgid "Platnosť rezervácie (dni)"
+msgstr "Platnosť rezervácie (dni)"
+
+msgid "Blokovanie"
+msgstr "Blokovanie"
+
+msgid "– Bez blokovania –"
+msgstr "– Bez blokovania –"
+
+msgid "Uložiť podujatie"
+msgstr "Uložiť podujatie"
+
+msgid "Zrušiť"
+msgstr "Zrušiť"
+
+msgid "Uložené."
+msgstr "Uložené."
+
+msgid "Vymazané."
+msgstr "Vymazané."
+
+msgid "Vymazať podujatie?"
+msgstr "Naozaj chcete vymazať toto podujatie?"
+
+msgid "Vymazať"
+msgstr "Vymazať"
+
+msgid "Upraviť"
+msgstr "Upraviť"
+
+msgid "Priestory a sály"
+msgstr "Priestory a sály"
+
+msgid "+ Nový priestor"
+msgstr "+ Nový priestor"
+
+msgid "Sála"
+msgstr "Sála"
+
+msgid "Typ"
+msgstr "Typ"
+
+msgid "Akcie"
+msgstr "Akcie"
+
+msgid "Mapa miest uložená."
+msgstr "Mapa miest bola uložená."
+
+msgid "Chyba pri importe CSV."
+msgstr "Nastala chyba pri importe CSV súboru."
+
+msgid "– Vybrať sálu –"
+msgstr "– Vybrať sálu –"
+
+msgid "JAVISKO / SCÉNA"
+msgstr "JAVISKO / SCÉNA"
+
+msgid "Vlastnosti miesta"
+msgstr "Vlastnosti miesta"
+
+msgid "Sekcia"
+msgstr "Sekcia"
+
+msgid "Rad"
+msgstr "Rad"
+
+msgid "Poradie radu"
+msgstr "Poradie radu"
+
+msgid "Č. miesta"
+msgstr "Č. miesta"
+
+msgid "Strana"
+msgstr "Strana"
+
+msgid "Označenie"
+msgstr "Označenie"
+
+msgid "Cenová úroveň"
+msgstr "Cenová úroveň"
+
+msgid "Viditeľné online"
+msgstr "Viditeľné online"
+
+msgid "Rotácia (°)"
+msgstr "Rotácia (°)"
+
+msgid "Použiť"
+msgstr "Použiť"
+
+msgid "Zavrieť"
+msgstr "Zavrieť"
+
+msgid "Sekcie"
+msgstr "Sekcie"
+
+msgid "Uložiť mapu miest"
+msgstr "Uložiť mapu miest"
+
+msgid "Nahradí existujúcu mapu miest pre túto sálu."
+msgstr "Toto nahradí existujúcu mapu miest pre túto sálu."
+
+msgid "Importovať"
+msgstr "Importovať"
+
+msgid "Importovať CSV:"
+msgstr "Importovať CSV:"
+
+msgid "Exportovať sálu"
+msgstr "Exportovať sálu"
+
+msgid "Vstupenka"
+msgstr "Vstupenka"
+
+msgid "Miesto:"
+msgstr "Miesto:"
+
+msgid "Cena:"
+msgstr "Cena:"
+
+msgid "Návštevník:"
+msgstr "Návštevník:"
+
+msgid "Uzávierky"
+msgstr "Uzávierky"
+
+msgid "730 – Denný výkaz"
+msgstr "730 – Denný výkaz"
+
+msgid "743 – Uzávierka predaja"
+msgstr "743 – Uzávierka predaja"
+
+msgid "746 – Vyúčtovanie podujatia"
+msgstr "746 – Vyúčtovanie podujatia"
+
+msgid "736 – Dnešný predaj"
+msgstr "736 – Dnešný predaj"
+
+msgid "Generovať"
+msgstr "Generovať"
+
+msgid "Formát:"
+msgstr "Formát:"
+
+msgid "Dátum:"
+msgstr "Dátum:"
+
+msgid "Od:"
+msgstr "Od:"
+
+msgid "Do:"
+msgstr "Do:"
+
+msgid "Podujatie:"
+msgstr "Podujatie:"
+
+msgid "HOTOVÉ"
+msgstr "HOTOVÉ"
+
+msgid "KARTOU"
+msgstr "KARTOU"
+
+msgid "PREDAŤ"
+msgstr "PREDAŤ"
+
+msgid "ZĽAVY"
+msgstr "ZĽAVY"
+
+msgid "REZERVOVAŤ"
+msgstr "REZERVOVAŤ"
+
+msgid "STORNO"
+msgstr "STORNO"
+
+msgid "Nákupný košík"
+msgstr "Nákupný košík"
+
+msgid "Spolu:"
+msgstr "Spolu:"
+
+msgid "Voľné:"
+msgstr "Voľné:"
+
+msgid "Rezerv.:"
+msgstr "Rezerv.:"
+
+msgid "Vybraté:"
+msgstr "Vybraté:"
+
+msgid "Predané:"
+msgstr "Predané:"
+
+msgid "Vstupenky predané!"
+msgstr "Vstupenky boli predané!"
+
+msgid "Tlačiť vstupenky (PDF)"
+msgstr "Tlačiť vstupenky (PDF)"
+
+msgid "Momentálne nie sú dostupné žiadne podujatia."
+msgstr "Momentálne nie sú dostupné žiadne podujatia na online predaj."
+
+msgid "Kúpiť vstupenku"
+msgstr "Kúpiť vstupenku"
+
+msgid "Voľné miesta: %d"
+msgstr "Voľné miesta: %d"
+
+msgid "Vypredané"
+msgstr "Vypredané"
+
+msgid "JAVISKO"
+msgstr "JAVISKO"
+
+msgid "Vyberte miesta"
+msgstr "Vyberte miesta"
+
+msgid "Váš výber"
+msgstr "Váš výber"
+
+msgid "Kategória"
+msgstr "Kategória"
+
+msgid "Pokračovať k platbe"
+msgstr "Pokračovať k platbe"
+
+msgid "Dokončenie objednávky"
+msgstr "Dokončenie objednávky"
+
+msgid "Meno a priezvisko *"
+msgstr "Meno a priezvisko *"
+
+msgid "Telefón *"
+msgstr "Telefón *"
+
+msgid "Vaše vstupenky obdržíte vo formáte PDF po zaplatení."
+msgstr "Vaše vstupenky obdržíte vo formáte PDF ihneď po zaplatení."
+
+msgid "Zaplatiť %s"
+msgstr "Zaplatiť %s"
+
+msgid "Späť"
+msgstr "Späť"
+
+msgid "Čas vypršal. Začnite odznova."
+msgstr "Čas na dokončenie objednávky vypršal. Prosím začnite odznova."
+
+msgid "Platba úspešná!"
+msgstr "Platba prebehla úspešne!"
+
+msgid "Ďakujeme za nákup. Vaše vstupenky sú pripravené na stiahnutie."
+msgstr "Ďakujeme za nákup. Vaše vstupenky sú pripravené na stiahnutie."
+
+msgid "Stiahnuť vstupenky (PDF)"
+msgstr "Stiahnuť vstupenky (PDF)"
+
+msgid "Späť na podujatia"
+msgstr "Späť na zoznam podujatí"
+
+msgid "Vstupná kontrola"
+msgstr "Vstupná kontrola"
+
+msgid "Pre prístup k vstupu sa prihláste."
+msgstr "Pre prístup k modulu vstupnej kontroly sa prosím prihláste."
+
+msgid "Namieriť kameru na QR kód"
+msgstr "Namieriť kameru na QR kód vstupenky"
+
+msgid "alebo"
+msgstr "alebo"
+
+msgid "Zadať kód manuálne"
+msgstr "Zadať kód manuálne"
+
+msgid "Overiť"
+msgstr "Overiť"
+
+msgid "Ďalší"
+msgstr "Ďalší"
+
+msgid "Every 5 Minutes"
+msgstr "Každých 5 minút"

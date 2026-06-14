@@ -1,0 +1,64 @@
+/* KaSS podujatia — modul Produkcia */
+
+.kss-prod-card { margin-top: 20px; padding: 16px 20px; background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; }
+.kss-prod-card h2 { margin-top: 0; }
+
+/* Traffic light */
+.kss-prod-light { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: middle; }
+.kss-prod-light--green  { background: #00a32a; }
+.kss-prod-light--orange { background: #dba617; }
+.kss-prod-light--red    { background: #d63638; }
+
+.kss-prod-overdue { color: #d63638; font-weight: 600; }
+
+/* Checklist */
+.kss-prod-task--done .kss-prod-task-title { text-decoration: line-through; color: #888; }
+.kss-prod-inline-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+
+/* Slots */
+.kss-prod-slot { border: 1px solid #dcdcde; border-left-width: 4px; border-radius: 4px; padding: 12px 16px; margin-bottom: 18px; }
+.kss-prod-slot--waiting { border-left-color: #dba617; }
+.kss-prod-slot--review  { border-left-color: #2271b1; }
+.kss-prod-slot--final   { border-left-color: #00a32a; }
+
+.kss-prod-slot-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.kss-prod-slot-head h3 { margin: 0 0 8px; }
+
+.kss-prod-slot-status { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 3px; margin-left: 8px; vertical-align: middle; }
+.kss-prod-slot-status--waiting { background: #fcf0d4; color: #8a6116; }
+.kss-prod-slot-status--review  { background: #d5e5f3; color: #135e96; }
+.kss-prod-slot-status--final   { background: #d4f0dd; color: #00692a; }
+
+.kss-prod-slot-kind { font-size: 11px; color: #777; margin-left: 6px; font-weight: 400; }
+.kss-prod-slot-meta { font-size: 12px; color: #555; }
+
+/* Preview */
+.kss-prod-preview { margin: 10px 0; }
+.kss-prod-preview-img { max-width: 420px; max-height: 320px; display: block; border: 1px solid #dcdcde; border-radius: 3px; cursor: zoom-in; }
+.kss-prod-version-label { margin: 6px 0 4px; color: #555; }
+.kss-prod-old-versions a { margin-right: 10px; }
+
+.kss-prod-pdf-fallback { padding: 16px; background: #f6f7f7; border-radius: 4px; max-width: 420px; }
+.kss-prod-pdf-fallback .dashicons-pdf { font-size: 40px; width: 40px; height: 40px; color: #d63638; }
+
+/* Dropzone */
+.kss-prod-dropzone { border: 2px dashed #c3c4c7; border-radius: 6px; padding: 14px; text-align: center; margin: 10px 0; transition: background .15s, border-color .15s; }
+.kss-prod-dropzone.kss-prod-dropzone--over { background: #f0f6fc; border-color: #2271b1; }
+.kss-prod-dropzone p { margin: 4px 0; }
+.kss-prod-dropzone-or { color: #888; }
+
+/* Comments */
+.kss-prod-slot-comments { margin-top: 10px; border-top: 1px solid #f0f0f1; padding-top: 8px; }
+.kss-prod-comment { padding: 6px 0; border-bottom: 1px solid #f0f0f1; }
+.kss-prod-comment p { margin: 4px 0 0; }
+.kss-prod-comment-time { color: #888; font-size: 12px; margin-left: 6px; }
+.kss-prod-comment-version { background: #f0f0f1; font-size: 11px; padding: 1px 6px; border-radius: 3px; margin-left: 6px; }
+
+/* Add slot */
+.kss-prod-add-slot summary { cursor: pointer; display: inline-block; }
+
+/* Lightbox */
+#kss-prod-lightbox { position: fixed; inset: 0; z-index: 999999; background: rgba(0,0,0,.92); overflow: hidden; cursor: grab; }
+#kss-prod-lightbox.kss-prod-lightbox--panning { cursor: grabbing; }
+#kss-prod-lightbox img { position: absolute; top: 0; left: 0; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; max-width: none; }
+#kss-prod-lightbox-close { position: absolute; top: 16px; right: 20px; z-index: 2; background: none; border: none; color: #fff; font-size: 28px; cursor: pointer; line-height: 1; }
