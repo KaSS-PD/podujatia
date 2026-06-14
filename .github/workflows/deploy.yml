@@ -16,5 +16,5 @@ jobs:
           server: kasspd.sk
           username: pekar.kasspd.sk
           password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
           server-dir: /kasspd.sk/web/wp-content/plugins/kass-podujatia/
-          
