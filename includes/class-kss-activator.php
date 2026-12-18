@@ -128,6 +128,7 @@ class KSS_Activator {
             reservation_validity_days SMALLINT     NOT NULL DEFAULT 3,
             status                    ENUM('draft','active','cancelled') NOT NULL DEFAULT 'draft',
             parent_event_id           INT UNSIGNED NULL DEFAULT NULL,
+            gcal_event_id             VARCHAR(255) NULL DEFAULT NULL,
             created_at                DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY (id),
             KEY post_id    (post_id),
@@ -616,6 +617,10 @@ class KSS_Activator {
         }
         if ( empty( $wpdb->get_results( "SHOW COLUMNS FROM {$ev} LIKE 'parent_event_id'" ) ) ) {
             $wpdb->query( "ALTER TABLE {$ev} ADD COLUMN parent_event_id INT UNSIGNED NULL DEFAULT NULL" );
+        }
+        if ( empty( $wpdb->get_results( "SHOW COLUMNS FROM {$ev} LIKE 'gcal_event_id'" ) ) ) {
+            // v1.2.0: väzba na udalosť v Google kalendári (KSS_GCal).
+            $wpdb->query( "ALTER TABLE {$ev} ADD COLUMN gcal_event_id VARCHAR(255) NULL DEFAULT NULL" );
         }
 
         // Production module (v1.1.0): tables + capability for existing installs

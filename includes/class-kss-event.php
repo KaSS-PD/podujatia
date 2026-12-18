@@ -99,6 +99,8 @@ class KSS_Event {
     }
 
     public static function delete( int $id ): bool {
+        /** Fires before an event row is deleted (e.g. Google kalendár). */
+        do_action( 'kss_event_before_delete', $id );
         KSS_DB::delete( KSS_DB::events(), [ 'id' => $id ] );
         KSS_DB::delete( KSS_DB::event_prices(), [ 'event_id' => $id ] );
         KSS_DB::delete( KSS_DB::event_discounts(), [ 'event_id' => $id ] );
@@ -112,7 +114,7 @@ class KSS_Event {
         if ( ! $event ) return false;
 
         $data = (array) $event;
-        unset( $data['id'], $data['created_at'], $data['venue_name'], $data['hall_name'] );
+        unset( $data['id'], $data['created_at'], $data['venue_name'], $data['hall_name'], $data['gcal_event_id'] );
         $data['title']  = $data['title'] . ' (kópia)';
         $data['status'] = 'draft';
 

@@ -3,7 +3,7 @@
  * Plugin Name: KaSS podujatia
  * Plugin URI:  https://kss-prievidza.sk
  * Description: Ticketing system for KSS Prievidza (Kultúrno-spoločenské stredisko Prievidza).
- * Version:     1.1.0
+ * Version:     1.2.0
  * Author:      KSS Prievidza
  * Text Domain: kss-ticketing
  * Domain Path: /languages
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'KSS_VERSION',     '1.1.0' );
+define( 'KSS_VERSION',     '1.2.0' );
 define( 'KSS_PLUGIN_FILE', __FILE__ );
 define( 'KSS_PLUGIN_DIR',  plugin_dir_path( __FILE__ ) );
 define( 'KSS_PLUGIN_URL',  plugin_dir_url( __FILE__ ) );
@@ -44,6 +44,7 @@ spl_autoload_register( function ( string $class ): void {
         'KSS_Public'          => 'public/class-kss-public.php',
         'KSS_Checkout'        => 'public/class-kss-checkout.php',
         'KSS_REST'            => 'api/class-kss-rest.php',
+        'KSS_GCal'            => 'includes/class-kss-gcal.php',
     ];
     if ( isset( $map[ $class ] ) ) {
         require_once KSS_PLUGIN_DIR . $map[ $class ];
@@ -72,6 +73,7 @@ add_action( 'plugins_loaded', function (): void {
     KSS_Reports::init();
     KSS_Prod::init();
     KSS_Prod_Admin::init();
+    KSS_GCal::init();
 
     // WP-Cron: release expired soft-holds every 5 minutes.
     if ( ! wp_next_scheduled( 'kss_release_expired_holds' ) ) {
