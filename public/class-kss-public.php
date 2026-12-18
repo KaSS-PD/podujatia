@@ -7,7 +7,8 @@ class KSS_Public {
         add_shortcode( 'kss_tickets',   [ __CLASS__, 'shortcode_tickets' ] );
         add_shortcode( 'kss_vstup',     [ __CLASS__, 'shortcode_vstup' ] );
         add_shortcode( 'kss_pokladna',  [ __CLASS__, 'shortcode_pokladna' ] );
-        add_shortcode( 'kss_produkcia', [ 'KSS_Prod_Admin', 'shortcode_produkcia' ] );
+        // Produkcia sa presunula do Pracovného priestoru; shortcode ostáva prázdny, aby stránka neukazovala [kss_produkcia].
+        add_shortcode( 'kss_produkcia', '__return_empty_string' );
         add_action( 'wp_enqueue_scripts', [ __CLASS__, 'enqueue' ] );
         add_action( 'wp_ajax_kss_public_hold',    [ 'KSS_Checkout', 'ajax_hold' ] );
         add_action( 'wp_ajax_nopriv_kss_public_hold', [ 'KSS_Checkout', 'ajax_hold' ] );
@@ -34,28 +35,6 @@ class KSS_Public {
                 'print_url' => admin_url( 'admin-ajax.php?action=kss_pos_print&nonce=' . wp_create_nonce( 'kss_pos' ) ),
             ] );
             return; // skip public assets on POS page
-        }
-
-        // Production module assets — only on pages with the shortcode.
-        if ( $content && has_shortcode( $content, 'kss_produkcia' ) ) {
-            if ( is_user_logged_in() && current_user_can( 'kss_prod' ) ) {
-                wp_enqueue_media();
-            }
-            wp_enqueue_style(  'kss-prod', KSS_PLUGIN_URL . 'assets/css/prod.css', [], KSS_VERSION );
-            wp_enqueue_style(  'kss-prod-frontend', KSS_PLUGIN_URL . 'assets/css/prod-frontend.css', [ 'kss-prod' ], KSS_VERSION );
-            wp_enqueue_script( 'kss-prod', KSS_PLUGIN_URL . 'assets/js/prod.js', [ 'jquery' ], KSS_VERSION, true );
-            wp_localize_script( 'kss-prod', 'KSS_Prod', [
-                'ajax_url' => admin_url( 'admin-ajax.php' ),
-                'nonce'    => wp_create_nonce( 'kss_prod' ),
-                'i18n'     => [
-                    'upload_error'   => __( 'Nahrávanie zlyhalo.', KSS_TEXT_DOMAIN ),
-                    'uploading'      => __( 'Nahrávam…', KSS_TEXT_DOMAIN ),
-                    'choose_file'    => __( 'Vybrať súbor', KSS_TEXT_DOMAIN ),
-                    'use_file'       => __( 'Použiť ako novú verziu', KSS_TEXT_DOMAIN ),
-                    'confirm_delete' => __( 'Naozaj vymazať?', KSS_TEXT_DOMAIN ),
-                ],
-            ] );
-            return; // skip public assets on production page
         }
 
         wp_enqueue_style(  'kss-public', KSS_PLUGIN_URL . 'assets/css/public.css', [], KSS_VERSION );

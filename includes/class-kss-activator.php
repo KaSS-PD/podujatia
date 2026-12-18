@@ -205,83 +205,9 @@ class KSS_Activator {
             dbDelta( $query );
         }
 
-        self::create_prod_tables();
-
         update_option( 'kss_db_version', KSS_VERSION );
     }
 
-    /** Production module tables (checklist, asset slots, file versions, comments). */
-    private static function create_prod_tables(): void {
-        global $wpdb;
-        $charset = $wpdb->get_charset_collate();
-        require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-
-        $sql = [];
-
-        $sql[] = "CREATE TABLE {$wpdb->prefix}kss_prod_tasks (
-            id               INT UNSIGNED NOT NULL AUTO_INCREMENT,
-            event_id         INT UNSIGNED NOT NULL,
-            title            VARCHAR(500) NOT NULL,
-            deadline         DATE NULL DEFAULT NULL,
-            assignee_user_id INT UNSIGNED NULL DEFAULT NULL,
-            is_done          TINYINT(1)   NOT NULL DEFAULT 0,
-            done_at          DATETIME NULL DEFAULT NULL,
-            done_by          INT UNSIGNED NULL DEFAULT NULL,
-            sort_order       SMALLINT     NOT NULL DEFAULT 0,
-            created_at       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            KEY event_id (event_id),
-            KEY deadline (deadline)
-        ) {$charset};";
-
-        $sql[] = "CREATE TABLE {$wpdb->prefix}kss_prod_assets (
-            id               INT UNSIGNED NOT NULL AUTO_INCREMENT,
-            event_id         INT UNSIGNED NOT NULL,
-            title            VARCHAR(500) NOT NULL,
-            asset_kind       ENUM('poster','cover','other') NOT NULL DEFAULT 'other',
-            type             ENUM('file','text') NOT NULL DEFAULT 'file',
-            assignee_user_id INT UNSIGNED NULL DEFAULT NULL,
-            deadline         DATE NULL DEFAULT NULL,
-            status           ENUM('waiting','review','final') NOT NULL DEFAULT 'waiting',
-            text_content     LONGTEXT NULL,
-            text_updated_at  DATETIME NULL DEFAULT NULL,
-            external_url     VARCHAR(1000) NULL DEFAULT NULL,
-            final_version_id INT UNSIGNED NULL DEFAULT NULL,
-            sort_order       SMALLINT     NOT NULL DEFAULT 0,
-            created_at       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            KEY event_id (event_id),
-            KEY deadline (deadline)
-        ) {$charset};";
-
-        $sql[] = "CREATE TABLE {$wpdb->prefix}kss_prod_asset_versions (
-            id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
-            asset_id      INT UNSIGNED NOT NULL,
-            attachment_id INT UNSIGNED NOT NULL,
-            version_no    SMALLINT     NOT NULL DEFAULT 1,
-            uploaded_by   INT UNSIGNED NULL DEFAULT NULL,
-            created_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            KEY asset_id (asset_id)
-        ) {$charset};";
-
-        $sql[] = "CREATE TABLE {$wpdb->prefix}kss_prod_comments (
-            id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
-            event_id   INT UNSIGNED NOT NULL,
-            asset_id   INT UNSIGNED NULL DEFAULT NULL,
-            version_id INT UNSIGNED NULL DEFAULT NULL,
-            user_id    INT UNSIGNED NOT NULL,
-            comment    TEXT NOT NULL,
-            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            KEY event_id (event_id),
-            KEY asset_id (asset_id)
-        ) {$charset};";
-
-        foreach ( $sql as $query ) {
-            dbDelta( $query );
-        }
-    }
 
     // -----------------------------------------------------------------------
     // WP role
@@ -315,18 +241,8 @@ class KSS_Activator {
             $editor->add_cap( 'kss_manage' );
         }
 
-        self::add_prod_caps();
     }
 
-    /** Production module capability for admins, editors and staff. */
-    private static function add_prod_caps(): void {
-        foreach ( [ 'administrator', 'editor', 'kss_staff' ] as $role_name ) {
-            $role = get_role( $role_name );
-            if ( $role ) {
-                $role->add_cap( 'kss_prod' );
-            }
-        }
-    }
 
     // -----------------------------------------------------------------------
     // Pre-load seed data
@@ -623,13 +539,6 @@ class KSS_Activator {
             $wpdb->query( "ALTER TABLE {$ev} ADD COLUMN gcal_event_id VARCHAR(255) NULL DEFAULT NULL" );
         }
 
-        // Production module (v1.1.0): tables + capability for existing installs
-        // where the activator does not re-run on plugin update.
-        if ( version_compare( (string) get_option( 'kss_prod_db_version', '0' ), '1.1.0', '<' ) ) {
-            self::create_prod_tables();
-            self::add_prod_caps();
-            update_option( 'kss_prod_db_version', '1.1.0' );
-        }
     }
 
     private static function seed_discounts(): void {

@@ -3,7 +3,7 @@
  * Plugin Name: KaSS podujatia
  * Plugin URI:  https://kss-prievidza.sk
  * Description: Ticketing system for KSS Prievidza (Kultúrno-spoločenské stredisko Prievidza).
- * Version:     1.2.0
+ * Version:     1.3.0
  * Author:      KSS Prievidza
  * Text Domain: kss-ticketing
  * Domain Path: /languages
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'KSS_VERSION',     '1.2.0' );
+define( 'KSS_VERSION',     '1.3.0' );
 define( 'KSS_PLUGIN_FILE', __FILE__ );
 define( 'KSS_PLUGIN_DIR',  plugin_dir_path( __FILE__ ) );
 define( 'KSS_PLUGIN_URL',  plugin_dir_url( __FILE__ ) );
@@ -35,10 +35,7 @@ spl_autoload_register( function ( string $class ): void {
         'KSS_QR'              => 'includes/class-kss-qr.php',
         'KSS_Payment_Gateway' => 'includes/class-kss-payment-gateway.php',
         'KSS_CPT'             => 'includes/class-kss-cpt.php',
-        'KSS_Prod'            => 'includes/class-kss-prod.php',
-        'KSS_Prod_Mailer'     => 'includes/class-kss-prod-mailer.php',
         'KSS_Admin'           => 'admin/class-kss-admin.php',
-        'KSS_Prod_Admin'      => 'admin/class-kss-prod-admin.php',
         'KSS_POS'             => 'admin/class-kss-pos.php',
         'KSS_Reports'         => 'admin/class-kss-reports.php',
         'KSS_Public'          => 'public/class-kss-public.php',
@@ -71,8 +68,6 @@ add_action( 'plugins_loaded', function (): void {
     KSS_Public::init();
     KSS_REST::init();
     KSS_Reports::init();
-    KSS_Prod::init();
-    KSS_Prod_Admin::init();
     KSS_GCal::init();
 
     // WP-Cron: release expired soft-holds every 5 minutes.
@@ -80,8 +75,10 @@ add_action( 'plugins_loaded', function (): void {
         wp_schedule_event( time(), 'kss_five_minutes', 'kss_release_expired_holds' );
     }
 
-    // WP-Cron: daily production digest (time configurable in settings).
-    KSS_Prod_Mailer::maybe_schedule_digest();
+    // Produkcia bola odstránená (v1.3.0) – zruš jej denný súhrn, ak ešte je naplánovaný.
+    if ( wp_next_scheduled( 'kss_prod_daily_digest' ) ) {
+        wp_clear_scheduled_hook( 'kss_prod_daily_digest' );
+    }
 } );
 
 add_filter( 'cron_schedules', function ( array $schedules ): array {
@@ -96,6 +93,3 @@ add_action( 'kss_release_expired_holds', function (): void {
     KSS_Ticket::release_expired_holds();
 } );
 
-add_action( 'kss_prod_daily_digest', function (): void {
-    KSS_Prod_Mailer::send_daily_digest();
-} );

@@ -105,7 +105,6 @@ class KSS_Event {
         KSS_DB::delete( KSS_DB::event_prices(), [ 'event_id' => $id ] );
         KSS_DB::delete( KSS_DB::event_discounts(), [ 'event_id' => $id ] );
         KSS_DB::delete( KSS_DB::discounts(), [ 'event_id' => $id ] );
-        KSS_Prod::delete_for_event( $id );
         return true;
     }
 
