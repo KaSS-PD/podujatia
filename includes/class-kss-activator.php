@@ -539,6 +539,21 @@ class KSS_Activator {
             $wpdb->query( "ALTER TABLE {$ev} ADD COLUMN gcal_event_id VARCHAR(255) NULL DEFAULT NULL" );
         }
 
+        // v1.3.0: Produkcia odstránená (preberá ju Pracovný priestor) – jej tabuľky a nastavenia sa vymažú.
+        // Súbory nahraté do knižnice médií ostávajú.
+        if ( get_option( 'kss_prod_removed' ) !== '1' ) {
+            foreach ( [ 'kss_prod_tasks', 'kss_prod_assets', 'kss_prod_asset_versions', 'kss_prod_comments' ] as $t ) {
+                $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}{$t}" );
+            }
+            $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'kss\\_prod\\_%'" );
+            foreach ( [ 'administrator', 'editor', 'kss_staff' ] as $role_name ) {
+                $role = get_role( $role_name );
+                if ( $role ) $role->remove_cap( 'kss_prod' );
+            }
+            wp_clear_scheduled_hook( 'kss_prod_daily_digest' );
+            update_option( 'kss_prod_removed', '1' );
+        }
+
     }
 
     private static function seed_discounts(): void {

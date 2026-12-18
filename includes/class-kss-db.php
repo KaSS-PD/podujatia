@@ -23,10 +23,6 @@ class KSS_DB {
     public static function orders(): string           { global $wpdb; return $wpdb->prefix . 'kss_orders'; }
     public static function tickets(): string          { global $wpdb; return $wpdb->prefix . 'kss_tickets'; }
     public static function entry_log(): string        { global $wpdb; return $wpdb->prefix . 'kss_entry_log'; }
-    public static function prod_tasks(): string          { global $wpdb; return $wpdb->prefix . 'kss_prod_tasks'; }
-    public static function prod_assets(): string         { global $wpdb; return $wpdb->prefix . 'kss_prod_assets'; }
-    public static function prod_asset_versions(): string { global $wpdb; return $wpdb->prefix . 'kss_prod_asset_versions'; }
-    public static function prod_comments(): string       { global $wpdb; return $wpdb->prefix . 'kss_prod_comments'; }
 
     // -----------------------------------------------------------------------
     // Generic CRUD helpers
